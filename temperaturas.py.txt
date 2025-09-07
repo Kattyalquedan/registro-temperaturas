@@ -1,0 +1,36 @@
+temperaturas.py
+# Registro de temperaturas diarias
+# Estructura: [ciudad][semana][día]
+
+# Ciudades
+ciudades = ["Quito", "Guayaquil", "Cuenca"]
+
+# Días de la semana
+dias = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"]
+
+# Matriz 3D: ciudades x semanas x días
+# Supongamos que son 2 semanas y generamos valores de ejemplo
+temperaturas = [
+    [   # Quito
+        [15, 16, 17, 18, 20, 19, 16],   # Semana 1
+        [14, 15, 16, 18, 19, 20, 17]    # Semana 2
+    ],
+    [   # Guayaquil
+        [28, 29, 30, 31, 32, 30, 29],   # Semana 1
+        [27, 28, 29, 31, 30, 32, 28]    # Semana 2
+    ],
+    [   # Cuenca
+        [12, 13, 14, 15, 16, 15, 14],   # Semana 1
+        [11, 12, 13, 14, 15, 14, 13]    # Semana 2
+    ]
+]
+
+# Calcular promedios con bucles anidados
+for i, ciudad in enumerate(ciudades):
+    print(f"\nPromedios de temperatura en {ciudad}:")
+    for semana in range(len(temperaturas[i])):
+        suma = 0
+        for dia in range(len(temperaturas[i][semana])):
+            suma += temperaturas[i][semana][dia]
+        promedio = suma / len(dias)
+        print(f"  Semana {semana+1}: {promedio:.2f}°C")
